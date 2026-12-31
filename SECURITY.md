@@ -4,8 +4,7 @@
 
 | Version | Supported |
 | --- | --- |
-| `v0.2.2` (local candidate) | Yes |
-| `v0.2.1` (published release) | Yes |
+| `v0.2.2` | Yes (current release) |
 
 ## Reporting a Vulnerability
 
@@ -23,7 +22,7 @@ Because FloatBar is maintained independently, there is no guaranteed response-ti
 ## Security Design Notes
 
 - FloatBar does not collect telemetry, store credentials, or call third-party APIs.
-- As of **v0.2.2**, there are **no outbound network connections by default**; the optional TCP latency probe to `1.1.1.1:443` is opt-in and disabled by default in the **Style** tab.
+- As of **v0.2.2**, there are **no outbound network connections by default**; the optional TCP latency probe to `1.1.1.1:443` is opt-in and disabled by default in the **System Tray menu**.
 - Earlier published `v0.2.1` performed the bare TCP `1.1.1.1:443` latency probe every 2 seconds automatically (no payload data sent).
 - Renderer isolation uses Electron `contextIsolation: true` and `nodeIntegration: false`.
 - Portable Windows executables are currently unsigned; verify SHA-256 checksums against the official GitHub Releases page.
