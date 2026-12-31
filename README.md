@@ -12,11 +12,13 @@ Free. Open source. No account required.
 ![Downloads](https://img.shields.io/github/downloads/AchiWolf/floatbar/total?style=flat-square&color=0EA5E9&label=Downloads)
 ![No Telemetry](https://img.shields.io/badge/Telemetry-None-0F172A?style=flat-square)
 
-[Download for Windows](https://github.com/AchiWolf/floatbar/releases/latest) · [Report a Bug](https://github.com/AchiWolf/floatbar/issues/new?template=bug_report.yml) · [Request a Feature](https://github.com/AchiWolf/floatbar/issues/new?template=feature_request.yml)
+[Download for Windows](https://github.com/AchiWolf/floatbar/releases/latest) · [View Demo](#product-demonstration) · [Report a Bug](https://github.com/AchiWolf/floatbar/issues/new?template=bug_report.yml) · [Request a Feature](https://github.com/AchiWolf/floatbar/issues/new?template=feature_request.yml)
 
 ---
 
 ## Product Demonstration
+
+![FloatBar Demo](docs/assets/floatbar-demo.gif)
 
 ![FloatBar — Your Windows desktop, one little bar](docs/assets/social-preview.jpg)
 
