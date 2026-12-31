@@ -1,0 +1,52 @@
+{
+    "name":  "floatbar",
+    "version":  "0.2.2",
+    "description":  "Half-Glass Floating Capsule for Windows 11 â€” live system health, now playing, focus timer \u0026 1-click taskbar glass.",
+    "author":  "FloatBar Contributors",
+    "main":  "main.js",
+    "license":  "MIT",
+    "scripts":  {
+                    "start":  "electron .",
+                    "check":  "node --check main.js \u0026\u0026 node --check preload.js \u0026\u0026 node --check src/native/store.js",
+                    "dist":  "electron-builder --win portable"
+                },
+    "build":  {
+                  "appId":  "com.floatbar.desktop",
+                  "productName":  "FloatBar",
+                  "asar":  true,
+                  "asarUnpack":  [
+                                     "src/native/*.ps1"
+                                 ],
+                  "files":  [
+                                "main.js",
+                                "preload.js",
+                                "src/**/*",
+                                "build/icon.png",
+                                "LICENSE",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "icon":  "build/icon.ico",
+                              "target":  [
+                                             {
+                                                 "target":  "portable",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "artifactName":  "${productName}-${version}-${arch}.${ext}",
+                              "signExecutable":  false
+                          },
+                  "directories":  {
+                                      "output":  "dist"
+                                  },
+                  "portable":  {
+                                   "unpackDirName":  true
+                               }
+              },
+    "devDependencies":  {
+                            "electron":  "^44.13.3",
+                            "electron-builder":  "^26.18.0"
+                        }
+}

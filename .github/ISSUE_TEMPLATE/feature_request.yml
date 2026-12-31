@@ -1,0 +1,26 @@
+name: Feature Request
+description: Suggest an improvement or new idea for FloatBar.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What desktop friction would this solve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed idea
+      description: Describe how you imagine it working inside FloatBar.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered (optional)
+      description: Any existing tools or workarounds you currently use?

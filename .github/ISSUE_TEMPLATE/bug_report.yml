@@ -1,0 +1,64 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in FloatBar.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Briefly describe the issue you encountered.
+      placeholder: Expected vs. actual behavior...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch FloatBar v0.2.1
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: FloatBar version
+      placeholder: v0.2.1 (portable .exe or source)
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: Windows version & build
+      description: Press Win+R and run `winver` to check your build number.
+      placeholder: Windows 11 23H2 (22631.6199)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - Now Playing / Album Art
+        - System Monitor / Battery
+        - Focus Timer
+        - Taskbar Glass
+        - Themes / Glass Opacity
+        - Drag / Snap / Multi-Monitor
+        - Fullscreen Auto-Hide
+        - Sound FX
+        - Other
+    validations:
+      required: false
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or screen recording (optional)
+      description: Attach a screenshot if this is a visual issue.

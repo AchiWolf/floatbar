@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:;" />
+  <title></title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="stage">
+    <div
+      id="island"
+      class="island state-idle tab-dashboard"
+      role="region"
+      aria-label="FloatBar Island"
+      tabindex="0"
+    >
+      <!-- Ambient glass rim + dynamic album-art aura -->
+      <div class="island-rim" aria-hidden="true"></div>
+
+      <!-- ================= STATE 1: IDLE PILL (up to 3 sections) ================= -->
+      <section class="view view-idle" aria-label="Compact status">
+        <div class="half half-glass idle-glass">
+          <img id="idle-art" class="idle-art hidden" alt="" draggable="false" />
+          <span id="idle-status-dot" class="status-dot dot-ok" aria-hidden="true"></span>
+          <span id="idle-clock" class="clock-compact tnum">--:--</span>
+          <span id="idle-wave" class="mini-wave" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+        </div>
+        <div class="half half-matte idle-matte">
+          <span id="idle-batt-icon" class="batt-icon" aria-hidden="true"></span>
+          <span id="idle-batt-pct" class="batt-pct tnum">--%</span>
+        </div>
+      </section>
+
+      <!-- ================= STATE 2: EVENT MORPH ================= -->
+      <section class="view view-event" aria-label="Live event">
+        <div class="half half-glass event-glass">
+          <div id="event-badge" class="event-badge badge-charger" aria-hidden="true"></div>
+          <div class="event-copy">
+            <div id="event-title" class="event-title">Charger Connected</div>
+            <div id="event-subtitle" class="event-subtitle">Fast PD charging active</div>
+          </div>
+        </div>
+        <div class="half half-matte event-matte">
+          <div class="event-metric-row">
+            <span id="event-value" class="event-value tnum">65W</span>
+            <span id="event-eq" class="eq eq-sm" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </span>
+          </div>
+          <div class="event-track">
+            <div id="event-bar" class="event-bar bar-emerald"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STATE 3: EXPANDED HALF-GLASS CARD ================= -->
+      <section class="view view-expanded" aria-label="FloatBar Expanded Card">
+        <!-- Subtle Top Brand Wordmark & Version (symmetrical around tab pill) -->
+        <span class="exp-brand" aria-hidden="true">
+          <i class="exp-brand-dot"></i>FloatBar
+        </span>
+        <span class="exp-version tnum" aria-hidden="true">v0.2.2</span>
+
+        <!-- Minimal floating tab switcher (Dashboard | Style) -->
+        <div class="exp-tab-bar" role="tablist" aria-label="Island view">
+          <div id="exp-tab-thumb" class="exp-tab-thumb" aria-hidden="true"></div>
+          <button
+            id="tab-btn-dashboard"
+            class="exp-tab-btn is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            data-tab="dashboard"
+          >Dashboard</button>
+          <button
+            id="tab-btn-style"
+            class="exp-tab-btn"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            data-tab="style"
+          >Style</button>
+        </div>
+
+        <!-- TAB PANEL 1: DASHBOARD -->
+        <div class="exp-panel exp-panel-dashboard" role="tabpanel" aria-labelledby="tab-btn-dashboard">
+          <!-- Left: Frosted Glass Half -->
+          <div class="half half-glass exp-glass">
+            <div class="exp-clock-row">
+              <div class="exp-clock-block">
+                <span id="exp-clock" class="clock-large tnum">--:--</span>
+                <span id="exp-date" class="date-label">---, --- --</span>
+              </div>
+              <span id="exp-live-dot" class="status-dot dot-ok" title="FloatBar Active"></span>
+            </div>
+
+            <!-- Now Playing Mini-Card -->
+            <div id="media-card" class="media-card is-idle">
+              <div class="media-meta">
+                <div class="media-art-wrap">
+                  <img id="media-art" class="media-art hidden" alt="" draggable="false" />
+                  <div id="media-eq" class="eq eq-card" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <div class="media-text">
+                  <div id="media-title" class="media-title">Nothing playing</div>
+                  <div id="media-artist" class="media-artist">Start media to control</div>
+                </div>
+              </div>
+              <div class="media-controls">
+                <button id="btn-prev" class="icon-btn media-btn" type="button" title="Previous track" aria-label="Previous track">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M3.5 3a.75.75 0 0 1 .75.75v8.5a.75.75 0 0 1-1.5 0v-8.5A.75.75 0 0 1 3.5 3Zm8.85.22a.75.75 0 0 1 .4.66v8.24a.75.75 0 0 1-1.15.63L5.6 8.63a.75.75 0 0 1 0-1.26l6-4.12a.75.75 0 0 1 .75-.03Z"/>
+                  </svg>
+                </button>
+                <button id="btn-toggle" class="icon-btn media-btn media-btn-main" type="button" title="Play / Pause" aria-label="Play or Pause">
+                  <svg id="icon-play" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M4.2 2.86a.75.75 0 0 1 1.14-.64l8 5.14a.75.75 0 0 1 0 1.28l-8 5.14A.75.75 0 0 1 4.2 13.14V2.86Z"/>
+                  </svg>
+                  <svg id="icon-pause" class="hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M4.25 2.75A.75.75 0 0 1 5 2h1.25a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75H5a.75.75 0 0 1-.75-.75V2.75Zm4.75 0A.75.75 0 0 1 9.75 2H11a.75.75 0 0 1 .75.75v10.5a.75.75 0 0 1-.75.75H9.75a.75.75 0 0 1-.75-.75V2.75Z"/>
+                  </svg>
+                </button>
+                <button id="btn-next" class="icon-btn media-btn" type="button" title="Next track" aria-label="Next track">
+                  <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M12.5 3a.75.75 0 0 0-.75.75v8.5a.75.75 0 0 0 1.5 0v-8.5A.75.75 0 0 0 12.5 3Zm-8.85.22a.75.75 0 0 0-.4.66v8.24a.75.75 0 0 0 1.15.63l6-4.12a.75.75 0 0 0 0-1.26l-6-4.12a.75.75 0 0 0-.75-.03Z"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Taskbar Glass 1-click Segmented Pill -->
+            <div class="tb-section">
+              <div class="micro-label">Taskbar Glass</div>
+              <div id="taskbar-seg" class="seg-control" role="radiogroup" aria-label="Taskbar glass mode">
+                <div id="seg-thumb" class="seg-thumb" aria-hidden="true"></div>
+                <button class="seg-btn is-active" type="button" data-mode="default" role="radio" aria-checked="true">Off</button>
+                <button class="seg-btn" type="button" data-mode="clear" role="radio" aria-checked="false">Clear</button>
+                <button class="seg-btn" type="button" data-mode="blur" role="radio" aria-checked="false">Blur</button>
+                <button class="seg-btn" type="button" data-mode="acrylic" role="radio" aria-checked="false">Acrylic</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Crisp Matte Half -->
+          <div class="half half-matte exp-matte">
+            <div class="health-header">
+              <div class="health-batt">
+                <span id="exp-batt-icon" class="batt-icon" aria-hidden="true"></span>
+                <span id="exp-batt-pct" class="health-batt-pct tnum">--%</span>
+              </div>
+              <span id="exp-batt-badge" class="pill-badge badge-neutral">Checking</span>
+            </div>
+
+            <div class="metric-bars">
+              <div class="metric-row">
+                <span class="metric-name">CPU</span>
+                <div class="bar-track">
+                  <div id="cpu-bar" class="bar-fill bar-cpu" style="width: 0%"></div>
+                </div>
+                <span id="cpu-val" class="metric-val tnum">--%</span>
+              </div>
+              <div class="metric-row">
+                <span class="metric-name">RAM</span>
+                <div class="bar-track">
+                  <div id="ram-bar" class="bar-fill bar-ram" style="width: 0%"></div>
+                </div>
+                <span id="ram-val" class="metric-val tnum">--%</span>
+              </div>
+            </div>
+
+            <div class="spark-card">
+              <div class="spark-top">
+                <span class="micro-label">Latency</span>
+                <span id="ping-val" class="ping-val tnum ping-good">-- ms</span>
+              </div>
+              <svg id="ping-svg" class="ping-svg" viewBox="0 0 176 30" preserveAspectRatio="none" aria-label="Ping latency sparkline">
+                <defs>
+                  <linearGradient id="pingGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.32" />
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <polygon id="ping-area" fill="url(#pingGrad)" points="0,30 176,30" />
+                <polyline id="ping-line" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="0,20 176,20" />
+                <circle id="ping-dot" cx="176" cy="20" r="2.2" fill="currentColor" />
+              </svg>
+            </div>
+
+            <div class="quick-bar">
+              <div class="timer-pill" id="timer-pill" title="Focus Timer">
+                <button id="btn-timer-toggle" class="timer-play" type="button" aria-label="Start or pause focus timer">
+                  <svg id="timer-icon-play" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2.1a.5.5 0 0 1 .76-.42l6.2 3.9a.5.5 0 0 1 0 .84l-6.2 3.9A.5.5 0 0 1 3 9.9V2.1Z"/>
+                  </svg>
+                  <svg id="timer-icon-pause" class="hidden" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <path d="M2.5 2a.5.5 0 0 1 .5-.5h1.5a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V2Zm4.5 0a.5.5 0 0 1 .5-.5H9a.5.5 0 0 1 .5.5v8a.5.5 0 0 1-.5.5H7.5a.5.5 0 0 1-.5-.5V2Z"/>
+                  </svg>
+                </button>
+                <span id="timer-display" class="timer-display tnum">25:00</span>
+                <button id="btn-timer-reset" class="timer-reset" type="button" title="Reset timer" aria-label="Reset focus timer">
+                  <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2.5 6.8a4.5 4.5 0 1 1 1.1 3.1M2.5 4v2.8h2.8"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="quick-actions">
+                <button id="btn-theme" class="icon-btn quick-btn" type="button" title="Toggle Dark / Light theme" aria-label="Toggle theme">
+                  <svg id="icon-moon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M6.2 1.8a6.2 6.2 0 1 0 8 8 5.2 5.2 0 0 1-8-8Z"/>
+                  </svg>
+                  <svg id="icon-sun" class="hidden" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                    <path d="M8 11.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm0-9.7a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1A.75.75 0 0 1 8 1.5Zm0 11a.75.75 0 0 1 .75.75v1a.75.75 0 0 1-1.5 0v-1a.75.75 0 0 1 .75-.75ZM1.5 8a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1A.75.75 0 0 1 1.5 8Zm11 0a.75.75 0 0 1 .75-.75h1a.75.75 0 0 1 0 1.5h-1a.75.75 0 0 1-.75-.75ZM3.4 3.4a.75.75 0 0 1 1.06 0l.7.7a.75.75 0 0 1-1.06 1.06l-.7-.7a.75.75 0 0 1 0-1.06Zm7.44 7.44a.75.75 0 0 1 1.06 0l.7.7a.75.75 0 1 1-1.06 1.06l-.7-.7a.75.75 0 0 1 0-1.06Zm1.76-7.44a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 1 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0ZM5.16 10.84a.75.75 0 0 1 0 1.06l-.7.7a.75.75 0 0 1-1.06-1.06l.7-.7a.75.75 0 0 1 1.06 0Z"/>
+                  </svg>
+                </button>
+                <button id="btn-demo" class="icon-btn quick-btn demo-btn" type="button" title="Trigger demo morph (Charger / Track / Ping / Schedule)" aria-label="Trigger demo event">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1.5 8h2.6l1.7-4.5L8.2 12l1.9-5.5 1.3 1.5h3.1"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB PANEL 2: STYLE (Themes & Transparency) -->
+        <div class="exp-panel exp-panel-style" role="tabpanel" aria-labelledby="tab-btn-style">
+          <!-- Left: Glass Opacity, Aura & Sound FX Controls -->
+          <div class="half half-glass exp-glass style-glass">
+            <div class="style-control-block">
+              <div class="style-row-head">
+                <span class="micro-label">Glass Opacity</span>
+                <span id="glass-opacity-val" class="style-val tnum">74%</span>
+              </div>
+              <input
+                id="glass-opacity-slider"
+                class="style-slider"
+                type="range"
+                min="20"
+                max="96"
+                step="2"
+                value="74"
+                aria-label="Glass opacity"
+              />
+            </div>
+
+            <div class="style-toggle-row">
+              <div class="style-toggle-copy">
+                <span class="micro-label">Album-Art Aura</span>
+                <span class="style-toggle-sub">Match rim to cover color</span>
+              </div>
+              <button
+                id="btn-aura-toggle"
+                class="style-switch is-on"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle album-art color aura"
+              >
+                <span class="style-switch-knob"></span>
+              </button>
+            </div>
+
+            <div class="style-toggle-row">
+              <div class="style-toggle-copy">
+                <span class="micro-label">Sound FX</span>
+                <span class="style-toggle-sub">Soft chimes &amp; ticks</span>
+              </div>
+              <button
+                id="btn-sound-toggle"
+                class="style-switch is-on"
+                type="button"
+                role="switch"
+                aria-checked="true"
+                aria-label="Toggle micro sound effects"
+              >
+                <span class="style-switch-knob"></span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right: 6 Original Themes (2x3 Equal Grid) -->
+          <div class="half half-matte exp-matte style-matte">
+            <div class="micro-label">Themes</div>
+            <div class="theme-grid" role="radiogroup" aria-label="Island theme">
+              <button class="theme-chip is-active" type="button" data-theme-id="dark" role="radio" aria-checked="true">
+                <span class="theme-swatch sw-dark"></span>
+                <span class="theme-name">Obsidian</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-id="light" role="radio" aria-checked="false">
+                <span class="theme-swatch sw-light"></span>
+                <span class="theme-name">Ceramic</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-id="sakura" role="radio" aria-checked="false">
+                <span class="theme-swatch sw-sakura"></span>
+                <span class="theme-name">Sakura</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-id="neon" role="radio" aria-checked="false">
+                <span class="theme-swatch sw-neon"></span>
+                <span class="theme-name">Neon</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-id="matcha" role="radio" aria-checked="false">
+                <span class="theme-swatch sw-matcha"></span>
+                <span class="theme-name">Matcha</span>
+              </button>
+              <button class="theme-chip" type="button" data-theme-id="solar" role="radio" aria-checked="false">
+                <span class="theme-swatch sw-solar"></span>
+                <span class="theme-name">Solar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
