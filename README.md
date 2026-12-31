@@ -18,6 +18,8 @@ Free. Open source. No account required.
 
 ## Product Demonstration
 
+![FloatBar — Your Windows desktop, one little bar](docs/assets/social-preview.jpg)
+
 FloatBar sits near the top of your screen as a compact half-glass bar showing the time and battery level. When media plays, it expands to display the active track, album artwork, and subtle color tinting derived from the cover. Click the bar to open the full dashboard with playback controls, system metrics, focus timer, taskbar glass options, and theme settings.
 
 ---
