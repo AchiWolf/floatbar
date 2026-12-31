@@ -64,7 +64,7 @@ To exit FloatBar, click the **`^` up-arrow** in the bottom-right corner of your 
 - **Drag** the bar to reposition it; release near the top-left, top-center, or top-right edge to snap into place. Position persists locally across restarts.
 - **Dashboard tab:** Playback controls, **Taskbar Glass** (**Off / Clear / Blur / Acrylic**), battery readout, CPU and RAM meters, latency sparkline (read-only display — toggle on/off from the system tray), **25:00** focus timer, quick dark/light toggle, and demo morph trigger.
 - **Style tab:** **Glass Opacity** slider, **Album-Art Aura** toggle, **Sound FX** toggle, and 6 original themes (**Obsidian**, **Ceramic**, **Sakura**, **Neon**, **Matcha**, **Solar**).
-- **System tray menu** *(click the **`^`** up-arrow near the taskbar clock if hidden)*: Show/Hide FloatBar, Reset Position (Top-Center), Auto-Hide on Fullscreen, **Latency Probe (1.1.1.1:443)** (**off by default**), Taskbar Glass mode, Theme switcher, Demo events, and Quit.
+- **System tray menu** *(click the **`^`** up-arrow near the taskbar clock if hidden)*: Show/Hide FloatBar, Reset Position (Top-Center), Auto-Hide on Fullscreen, **Latency Probe (1.1.1.1:443)** (**off by default**), Taskbar Glass mode, Dark Obsidian / Light Ceramic quick switch *(all 6 themes in the **Style** tab)*, Demo events, and Quit.
 - **Tip on Next / Previous buttons:** On standalone YouTube videos (outside a playlist), Chrome disables skip buttons automatically via Windows SMTC — they activate automatically on playlists, YouTube Music, Spotify, and Apple Music.
 
 ---
